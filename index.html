@@ -9,8 +9,23 @@
 </head>
 <body>
     <div class="container d-flex justify-content-center mt-3 gap-3">
-        <input class="agregar" type="text" placeholder="Agregar Pelicula">
-        <button class="btn btn-danger">Agregar Pelicula</button>
+        <input id="nombre-Pelicula" class="agregar" type="text" placeholder="Agregar Pelicula">
+        <button id="crear-Pelicula" class="btn btn-danger">Agregar Pelicula</button>
+    </div>
+
+    <div id="contenedor" class="container mt-5 d-flex flex-column gap-3">
+        <div class="d-flex justify-content-center flex-column text-center card">
+            <h2>Rambo</h2>
+            <span>Votos: 0</span>
+            <button class="votar btn btn-info mt-2 align-self-center">Votar</button>
+            <button class="eliminar btn btn-danger mt-2 align-self-center">Eliminar</button>
+        </div>
+        <div class="d-flex justify-content-center flex-column text-center card">
+            <h2>Rambo</h2>
+            <span>Votos: 0</span>
+            <button class="votar btn btn-info mt-2 align-self-center">Votar</button>
+            <button class="eliminar btn btn-danger mt-2 align-self-center">Eliminar</button>
+        </div>
     </div>
 
     <script src="js/bootstrap.js"></script>
