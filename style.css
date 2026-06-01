@@ -1,13 +1,17 @@
+body {
+    background-color: rgba(0, 0, 255, 0.606);
+}
+
 .agregar {
     border-radius: 5px;
     border: solid 0.2px black;
     height: 40px;
 }
 
-/* .peli {
-    border-radius: 10px;
-    border: solid black 2px;
-    width: 200px;
-    height: auto;
-    background-color: antiquewhite;
-} */
+h1 {
+    color: rgb(139, 0, 0);
+}
+
+.card {
+    background-color: bisque;
+}

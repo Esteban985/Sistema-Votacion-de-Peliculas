@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +8,14 @@
     <link rel="stylesheet" href="style.css">
     <title>Sistema de votacion de Peliculas</title>
 </head>
+
 <body>
-    <div class="container d-flex justify-content-center mt-3 gap-3">
-        <input id="nombre-Pelicula" class="agregar" type="text" placeholder="Agregar Pelicula">
-        <button id="crear-Pelicula" class="btn btn-danger">Agregar Pelicula</button>
+    <div class="container d-flex flex-column align-items-center mt-3 gap-3">
+        <h1 id="lider">Pelicula Lider: ninguna</h1>
+        <div class="container d-flex gap-3 justify-content-center">
+            <input id="nombre-Pelicula" class="agregar" type="text" placeholder="Agregar Pelicula">
+            <button id="crear-Pelicula" class="btn btn-danger">Agregar Pelicula</button>
+        </div>
     </div>
 
     <div id="contenedor" class="container mt-5 d-flex flex-column gap-3">
@@ -19,4 +24,5 @@
     <script src="js/bootstrap.js"></script>
     <script src="app.js"></script>
 </body>
+
 </html>
