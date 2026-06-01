@@ -88,7 +88,6 @@ btnPelicula.addEventListener('click', (event) => {
 //Evento para los botones
 contenedor.addEventListener('click', (event) => {
     if (event.target.classList.contains('votar')) {
-        console.log(event.target.id)
         for (let i = 0; i < peliculas.length; i++) {
             if (peliculas[i].id == event.target.id) {
                 peliculas[i].Votos += 1
@@ -96,11 +95,8 @@ contenedor.addEventListener('click', (event) => {
         }
         contenedor.innerHTML = ''
         dibujarElemento(contenedor)
-        console.log(peliculas)
-        console.log(peliculaLider(peliculas))
         lider.textContent = peliculaLider(peliculas)
     } else if (event.target.classList.contains('eliminar')) {
-        console.log(event.target.id)
         let temporal = []
         if (peliculas.length > 0) {
             let contador = 0
