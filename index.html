@@ -1,27 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/bootstrap.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>Sistema de votacion de Peliculas</title>
+    <title>Sistema de Votación de Películas</title>
 </head>
 
 <body>
-    <div class="container d-flex flex-column align-items-center mt-3 gap-3">
-        <h1 id="lider">Pelicula Lider: ninguna</h1>
-        <div class="container d-flex gap-3 justify-content-center">
-            <input id="nombre-Pelicula" class="agregar" type="text" placeholder="Agregar Pelicula">
-            <button id="crear-Pelicula" class="btn btn-danger">Agregar Pelicula</button>
+    <header>
+        <nav class="navbar navbar-expand-lg bg-body-tertiary d-flex flex-column align-items-center">
+            <h1 id="lider" class="text-capitalize mb-4 mt-3">Película líder: ninguna</h1>
+            <form id="peliculas-Nuevas" class="d-flex mb-3" role="search">
+                <input id="agregar" class="form-control me-2" type="search" placeholder="Escribe tu película"
+                    aria-label="Search" />
+                <button class="btn btn-outline-primary" type="submit">Agregar Película</button>
+            </form>
+        </nav>
+    </header>
+
+    <main class="container mt-3">
+        <div id="contenedor-cards" class="row text-center justify-content-center gap-3">
+            <img id="defecto" src="img/no-encontrada.png" class="d-none">
         </div>
-    </div>
+    </main>
 
-    <div id="contenedor" class="container mt-5 d-flex flex-column gap-3">
-    </div>
+    <footer></footer>
 
-    <script src="js/bootstrap.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
 </body>
 

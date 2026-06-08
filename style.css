@@ -1,17 +1,9 @@
-body {
-    background-color: rgba(0, 0, 255, 0.863);
-}
-
-.agregar {
-    border-radius: 5px;
-    border: solid 0.2px black;
+#agregar{
+    width: auto;
     height: 40px;
 }
 
-h1 {
-    color: black;
-}
-
-.card {
-    background-color: bisque;
+#peliculas-Nuevas button{
+    width: auto;
+    height: 40px;
 }

@@ -1,125 +1,112 @@
-let nombrePelicula = document.querySelector('#nombre-Pelicula')
-let btnPelicula = document.querySelector('#crear-Pelicula')
-let contenedor = document.querySelector('#contenedor')
-let lider = document.querySelector('#lider')
-
+let contenedor = document.querySelector('#contenedor-cards')
+let formPeliculas = document.querySelector('#peliculas-Nuevas')
+let nombreIngresado = document.querySelector('#agregar')
+let imgPredefinida = document.querySelector('#defecto')
+let indicadorLider = document.querySelector('#lider')
 
 let peliculas = []
 
-const generadorId = (peliculas) => {
-    let id = 0
-    if (peliculas.length == 0) {
-        id = 1
-    } else {
+const pedirImagen = async (nombre) => {
+    //Le agrego async para que esta funcion sea sincrona
+    //y le agrego await para esperar la respuesta de una promesa
+    let url = await fetch(`https://www.omdbapi.com/?t=${nombre}&apikey=fa3599a`)
+    let data = await url.json()
+
+    return data.Poster
+}
+
+const idUnico = (peliculas) => {
+    let id = 1
+
+    if (peliculas.length > 0) {
         id = peliculas[peliculas.length - 1].id + 1
     }
 
     return id
 }
 
-const peliculaLider = (peliculas) => {
-    let lider = ''
-    let votos = 0
-    let mayor = 0
-    let final = ''
+const dibujar = (peliculas) => {
+    let html = ''
+
     if (peliculas.length > 0) {
-        for (let i = 0; i < peliculas.length; i++) {
-            if (peliculas[i].Votos > mayor) {
-                mayor = peliculas[i].Votos
-                lider = peliculas[i].nombre
-                votos = peliculas[i].Votos
+        peliculas.forEach(peli => {
+            if (peli.img != undefined) {
+                html += `
+            <div class="col-auto">
+                <div class="card" style="width: 18rem;">
+                    <img src="${peli.img}" class="card-img-top h-50" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">${peli.nombre}</h5>
+                        <p class="card-text">Votos: ${peli.votos}</p>
+                        <button id=${peli.id} class="votar btn btn-primary">Votar</button>
+                        <button id=${peli.id} class="eliminar btn btn-danger">Eliminar Película</button>
+                    </div>
+                </div>
+            </div>
+            `
+            } else {
+                html += `
+            <div class="col-auto">
+                <div class="card" style="width: 18rem;">
+                    <img src="${imgPredefinida.src}" class="card-img-top" alt="...">
+                    <div class="card-body">
+                        <h5 class="card-title">${peli.nombre}</h5>
+                        <p class="card-text">Votos: ${peli.votos}</p>
+                        <button id=${peli.id} class="votar btn btn-primary">Votar</button>
+                        <button id=${peli.id} class="eliminar btn btn-danger">Eliminar Película</button>
+                    </div>
+                </div>
+            </div>
+            `
             }
-        }
-        final = `Pelicual Lider: ${lider} (${votos} votos)`
+        })
+        buscarLider(peliculas)
     } else {
-        final = 'Pelicual Lider: Ninguna'
+        html = '<h1> No hay ninguna película registrada!</h1>'
+        indicadorLider.textContent = 'Película líder: ninguna'
     }
-    return final
+
+    contenedor.innerHTML = html
 }
 
-const dibujarElemento = (contenedor) => {
-    if (peliculas.length > 0) {
-        for (let i = 0; i < peliculas.length; i++) {
-            let elementoNuevo = document.createElement('div')
-            elementoNuevo.className = 'd-flex justify-content-center flex-column text-center card'
+formPeliculas.addEventListener('submit', async (event) => {
+    event.preventDefault()
 
-            let nombre = document.createElement('h2')
-            nombre.textContent = peliculas[i].nombre
-
-            let spanContador = document.createElement('span')
-            spanContador.textContent = `Votos: ${peliculas[i].Votos}`
-
-            let botonVotar = document.createElement('button')
-            botonVotar.textContent = 'Votar'
-            botonVotar.className = 'votar btn btn-info mt-2 align-self-center'
-            botonVotar.setAttribute('id', i + 1)
-
-            let botonEliminar = document.createElement('button')
-            botonEliminar.textContent = 'Eliminar'
-            botonEliminar.className = 'eliminar btn btn-danger mt-2 align-self-center'
-            botonEliminar.setAttribute('id', i + 1)
-
-            elementoNuevo.append(nombre)
-            elementoNuevo.append(spanContador)
-            elementoNuevo.append(botonVotar)
-            elementoNuevo.append(botonEliminar)
-
-            contenedor.append(elementoNuevo)
-
-            nombrePelicula.value = ''
-        }
+    if (nombreIngresado.value.trim() != '') {
+        let img = await pedirImagen(nombreIngresado.value.trim())
+        peliculas.push({ id: idUnico(peliculas), nombre: nombreIngresado.value, votos: 0, img: img })
+        nombreIngresado.value = ''
+        dibujar(peliculas)
     } else {
-        contenedor.innerHTML = '<h1>No hay películas registradas.</h1>'
-    }
-}
-
-
-//Evento para poder agregar peliculas
-btnPelicula.addEventListener('click', (event) => {
-    if (nombrePelicula.value.trim() != '') {
-        peliculas.push({ id: generadorId(peliculas), nombre: nombrePelicula.value, Votos: 0 })
-        contenedor.innerHTML = ''
-        dibujarElemento(contenedor)
-    }else{
-        alert ('No ingreso nada')
+        alert('No ingreso ninguna pelicula')
     }
 })
 
-//Evento para los botones
+const buscarLider = (peliculas) => {
+    let cont = 0
+    peliculas.forEach(peli => {
+        if (peli.votos != 0) {
+            cont++
+        }
+    })
+    if (cont > 0) {
+        let copiaPeliculas = [...peliculas]
+        copiaPeliculas.sort((a, b) => b.votos - a.votos)
+        indicadorLider.textContent = `Película líder: ${copiaPeliculas[0].nombre} con ${copiaPeliculas[0].votos} votos`
+    }else{
+        indicadorLider.textContent = 'Película líder: Ninguna'
+    }
+}
+
 contenedor.addEventListener('click', (event) => {
     if (event.target.classList.contains('votar')) {
-        for (let i = 0; i < peliculas.length; i++) {
-            if (peliculas[i].id == event.target.id) {
-                peliculas[i].Votos += 1
-            }
-        }
-        contenedor.innerHTML = ''
-        dibujarElemento(contenedor)
-        lider.textContent = peliculaLider(peliculas)
+        peliculas.forEach(peli => peli.id == event.target.id ? peli.votos += 1 : peli.votos += 0)
+        dibujar(peliculas)
     } else if (event.target.classList.contains('eliminar')) {
-        let temporal = []
-        if (peliculas.length > 0) {
-            let contador = 0
-            for (let i = 0; i < peliculas.length; i++) {
-                contador++
-                if (peliculas[i].id != event.target.id) {
-                    temporal.push({ id: contador, nombre: peliculas[i].nombre, Votos: peliculas[i].Votos })
-                } else {
-                    contador--
-                }
-            }
-            peliculas = temporal
-            contenedor.innerHTML = ''
-            dibujarElemento(contenedor)
-            lider.textContent = peliculaLider(peliculas)
-        } else {
-            peliculas = []
-            contenedor.innerHTML = ''
-            dibujarElemento(contenedor)
-            lider.textContent = 'Pelicual lider: Ninguna'
-        }
+        peliculas = peliculas.filter(peli => peli.id != event.target.id)
+        buscarLider(peliculas)
+        dibujar(peliculas)
     }
 })
 
-
-dibujarElemento(contenedor)
+dibujar(peliculas)
